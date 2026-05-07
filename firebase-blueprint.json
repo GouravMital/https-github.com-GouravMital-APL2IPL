@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and tactical stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "totalScore": { "type": "integer" },
+        "badges": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "totalScore"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Live IPL match data.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "teams": { "type": "array" },
+        "status": { "type": "string" },
+        "liveState": { "type": "object" }
+      }
+    },
+    "Decision": {
+      "title": "Decision",
+      "description": "A tactical decision made by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "matchId": { "type": "string" },
+        "over": { "type": "number" },
+        "ball": { "type": "number" },
+        "type": { "type": "string" },
+        "payload": { "type": "object" },
+        "meritScore": { "type": "number" },
+        "aiFeedback": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Users collection."
+    },
+    "/matches/{matchId}": {
+      "schema": "Match",
+      "description": "Matches collection."
+    },
+    "/decisions/{decisionId}": {
+      "schema": "Decision",
+      "description": "User decisions collection."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TacticsForge: IPL Fan Captain",
+  "description": "Real-time IPL cricket coaching simulator where fans make tactical decisions and get scored against actual match outcomes and AI optimal moves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["Real-time Data", "AI Coaching", "Gamification"]
+}
